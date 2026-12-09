@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoKampus Volunteer Day</title>
+    <!-- External CSS file -->
+    <link rel="stylesheet" href="lab7_ExerA.css">
+  </head>
+  <body>
+    <!-- Error 1 (Line 8): .banner used position: static, so the title was not placed on the image. Fixed: position: relative. -->
+    <!-- Error 2 (Line 12): background-color: rgb(0, 0, 0) is not transparent. Fixed: rgba(0, 0, 0, 0.5). -->
+    <!-- Error 3 (Line 39): getElementsByClassName("slides") used the wrong class name. Fixed: "slide". -->
+    <!-- Error 4 (Line 45): slides[slideIndex] is out of range because slideIndex starts from 1. Fixed: slides[slideIndex - 1]. -->
+    <!-- Error 5 (Line 46): setTimeout(showSlides(), 3000) calls the function immediately. Fixed: setTimeout(showSlides, 3000). -->
+    <!-- Error 6 (Line 51): getElementById("Join") is wrong because IDs are case-sensitive. Fixed: "join". -->
+    <!-- Error 7 (Line 52): progress <= 100 allows progress above 100 percent. Fixed: progress < 100. -->
+    <!-- Error 8 (Line 54): style.width = progress has no unit. Fixed: progress + "%". -->
+    <!-- Error 9 (Line 58): querySelector("collapsible") is missing the dot. Fixed: ".collapsible". -->
+    <!-- Error 10 (Line 61): if (panel.style.display = "block") assigns a value instead of comparing. Fixed: ===. -->
+
+    <!-- ===== SIDE NAVIGATION: fixed on the left ===== -->
+    <nav class="sidenav" aria-label="Side navigation">
+      <a href="#home">Home</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#progress">Progress</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <main>
+      <!-- ===== BANNER: image with transparent text ===== -->
+      <section class="banner" id="home">
+        <img src="banner.jpg" alt="Students cleaning the beach">
+        <img src="logo.jpeg" alt="EcoKampus Logo" class="logo">
+        <h1 class="banner-text">EcoKampus Volunteer Day</h1>
+      </section>
+
+      <!-- ===== AUTOMATIC SLIDESHOW ===== -->
+      <section id="gallery">
+        <h2>Event Gallery</h2>
+        <div class="slide"><img src="photo1.jpg" alt="Beach clean-up"></div>
+        <div class="slide"><img src="photo2.jpg" alt="Tree planting"></div>
+        <div class="slide"><img src="photo3.jpg" alt="Recycling booth"></div>
+      </section>
+
+      <!-- ===== VOLUNTEER PROGRESS BAR ===== -->
+      <section id="progress">
+        <h2>Volunteer Registration Progress</h2>
+        <div class="progress-container">
+          <div class="progress-bar" id="bar"></div>
+        </div>
+
+        <!-- Percentage text, updated by JavaScript -->
+        <p class="percent-text"><span id="percent">0%</span></p>
+
+        <button id="join" type="button">Join as Volunteer</button>
+        <button id="reset" type="button">Reset</button>
+
+        <!-- Message shown when progress reaches 100 percent -->
+        <p id="message" class="full-message"></p>
+      </section>
+
+      <!-- ===== FAQ: each answer opens and closes independently ===== -->
+      <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+
+        <button class="collapsible" type="button">Who can join?</button>
+        <div class="content"><p>All UMT students are welcome.</p></div>
+
+        <button class="collapsible" type="button">What should I bring?</button>
+        <div class="content"><p>Bring a reusable water bottle, gloves and a hat.</p></div>
+
+        <button class="collapsible" type="button">Is there any registration fee?</button>
+        <div class="content"><p>No, joining the EcoKampus Volunteer Day is free.</p></div>
+      </section>
+    </main>
+
+    <!-- External JavaScript file -->
+    <script src="lab7_ExerA.js" defer></script>
+  </body>
+</html>

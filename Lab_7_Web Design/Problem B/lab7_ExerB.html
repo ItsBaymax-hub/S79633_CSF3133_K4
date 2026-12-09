@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KampusFit Club Membership</title>
+    <!-- External CSS file -->
+    <link rel="stylesheet" href="lab7_ExerB.css">
+  </head>
+  <body>
+    <!-- ===== SIDE NAVIGATION: fixed on the left ===== -->
+    <nav class="sidenav" aria-label="Side navigation">
+      <a href="#about">About</a>
+      <a href="#coach">Coach</a>
+      <a href="#join">Join</a>
+    </nav>
+
+    <main>
+      <!-- ===== BANNER: full-width image with transparent text ===== -->
+      <section class="banner" id="home">
+        <img src="banner.png" alt="KampusFit members exercising together in the gym">
+        <div class="banner-text">
+          <h1>KampusFit</h1>
+          <p>Stronger Every Day — Join the Movement!</p>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT: about the club ===== -->
+      <section id="about">
+        <h2>About KampusFit</h2>
+        <p>
+          KampusFit is a student fitness club at UMT. We help students stay
+          active, healthy and energetic through fun group workouts, strength
+          training and wellness activities on campus.
+        </p>
+        <p>
+          Whether you are a beginner or already fit, our coaches and friendly
+          community will support you to reach your goals — one workout at a time.
+        </p>
+      </section>
+
+      <!-- ===== COACH: profile card ===== -->
+      <section id="coach">
+        <h2>Meet Our Coach</h2>
+
+        <div class="profile-card">
+          <img src="coach.jpeg" alt="Coach Nabil, Head Coach of KampusFit" class="profile-img">
+          <h3>Coach Nabil</h3>
+          <p class="profile-title">Head Coach &amp; Fitness Instructor</p>
+          <p class="profile-desc">
+            Certified fitness coach with 8 years of experience in strength
+            training and group fitness. Coach Nabil leads our weekly sessions
+            and personal training plans for all levels.
+          </p>
+
+          <!-- Social media links -->
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://wa.me/60123456789" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+
+          <button class="contact-btn" type="button">Contact</button>
+        </div>
+      </section>
+
+      <!-- ===== JOIN: progress bar + sign-up form on an image ===== -->
+      <section id="join">
+        <h2>Join KampusFit</h2>
+        <p>Fill in the form below to become a member. The progress bar shows how much of the form you have completed.</p>
+
+        <!-- Progress bar: 25% for each filled field, updated by JavaScript -->
+        <div class="progress-container">
+          <div class="progress-bar" id="bar"></div>
+        </div>
+        <p class="percent-text"><span id="percent">0%</span></p>
+        <p id="message" class="ready-message"></p>
+
+        <!-- Form placed over a background image -->
+        <div class="form-on-image">
+          <form id="signupForm" action="#" method="post">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="e.g. 012-3456789" required>
+            </div>
+
+            <div class="form-group">
+              <label for="activity">Preferred Activity</label>
+              <select id="activity" name="activity" required>
+                <option value="">-- Select an activity --</option>
+                <option value="running">Running</option>
+                <option value="yoga">Yoga</option>
+                <option value="strength">Strength Training</option>
+                <option value="zumba">Zumba</option>
+                <option value="cycling">Cycling</option>
+              </select>
+            </div>
+
+            <button class="submit-btn" type="submit">Sign Up</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- External JavaScript file -->
+    <script src="lab7_ExerB.js" defer></script>
+  </body>
+</html>
