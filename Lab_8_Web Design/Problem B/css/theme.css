@@ -1,0 +1,304 @@
+/* 1. Brand Variables & Bootstrap 5 Variable Overrides */
+:root {
+  --tz-primary: #6D28D9;
+  --tz-primary-dark: #1E1445;
+  --tz-primary-mid: #4C1D95;
+  --tz-accent: #FBBF24;
+  --tz-accent-hover: #F59E0B;
+  --tz-surface-soft: #F5F3FF;
+  --tz-heading-font: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --bs-primary: #6D28D9;
+  --bs-primary-rgb: 109, 40, 217;
+  --bs-body-color: #1F2937;
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 2. Global Typography & Paragraph Line-Height (Requirement 10) */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+  color: var(--bs-body-color);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--tz-heading-font);
+  font-weight: 700;
+  color: var(--tz-primary-dark);
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* 3. Branded Buttons */
+.btn-tz-accent {
+  background-color: var(--tz-accent);
+  border-color: var(--tz-accent);
+  color: var(--tz-primary-dark);
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-tz-accent:hover,
+.btn-tz-accent:focus-visible {
+  background-color: var(--tz-accent-hover);
+  border-color: var(--tz-accent-hover);
+  color: var(--tz-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(30, 20, 69, 0.2);
+}
+
+.btn-primary {
+  background-color: var(--tz-primary);
+  border-color: var(--tz-primary);
+  font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--tz-primary-mid);
+  border-color: var(--tz-primary-mid);
+}
+
+/* 4. Navigation Bar, Active Link & Cart Badge (Requirement 8) */
+.tz-navbar {
+  background: linear-gradient(90deg, #5B21B6 0%, #6D28D9 100%);
+  box-shadow: 0 2px 12px rgba(30, 20, 69, 0.22);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.navbar-brand {
+  font-family: var(--tz-heading-font);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tz-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+  padding-left: 0.85rem;
+  padding-right: 0.85rem;
+  position: relative;
+}
+
+.tz-navbar .nav-link.active {
+  color: var(--tz-accent);
+  font-weight: 600;
+}
+
+.tz-navbar .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.15rem;
+  height: 2px;
+  background-color: var(--tz-accent);
+  border-radius: 2px;
+}
+
+.cart-btn {
+  position: relative;
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  color: var(--tz-primary-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* 5. Hero Header with Cover Background (Requirement 7) */
+.tz-hero {
+  background-image:
+    radial-gradient(circle at 78% 28%, rgba(167, 139, 250, 0.28) 0%, rgba(167, 139, 250, 0) 48%),
+    linear-gradient(135deg, #1E1445 0%, #3B1D80 55%, #6D28D9 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #FFFFFF;
+  padding-top: 4rem;
+  padding-bottom: 4.25rem;
+}
+
+.tz-hero h1 {
+  color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+.tz-hero p {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.08rem;
+}
+
+/* 6. Product Cards & Hover Effect */
+.card {
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(30, 20, 69, 0.08);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(30, 20, 69, 0.14);
+}
+
+/* 7. Footer */
+footer {
+  background-color: var(--tz-primary-dark);
+  color: rgba(255, 255, 255, 0.88);
+  text-align: center;
+  padding: 2.25rem 1rem 1.75rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 991.98px) {
+  .tz-navbar .nav-link.active::after {
+    display: none;
+  }
+  .tz-navbar .cart-btn-wrap {
+    margin-top: 0.75rem;
+    display: inline-block;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .tz-hero {
+    padding-top: 2.75rem;
+    padding-bottom: 3rem;
+    text-align: center;
+  }
+}
+/* 8. Section underline & product image gradients */
+.section-underline {
+  width: 52px;
+  height: 4px;
+  background-color: var(--tz-accent);
+  border-radius: 999px;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.product-img {
+  height: 175px;
+  background-size: cover;
+  background-position: center;
+}
+
+.product-img-mouse {
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(135deg, #A78BFA 0%, #7C3AED 58%, #5B21B6 100%);
+}
+
+.product-img-hub {
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(251, 191, 36, 0.9) 0%, rgba(251, 191, 36, 0.2) 40%, rgba(251, 191, 36, 0) 70%),
+    linear-gradient(135deg, #F59E0B 0%, #A855F7 65%, #6D28D9 100%);
+}
+
+.product-img-stand {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(135deg, #93A5E8 0%, #434C8A 55%, #1E1B4B 100%);
+}
+
+.product-price {
+  color: var(--tz-primary);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* 9. Contact section */
+.section-soft {
+  background-color: var(--tz-surface-soft);
+}
+
+.contact-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(30, 20, 69, 0.08);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 6px 20px rgba(30, 20, 69, 0.06);
+}
+
+.form-control:focus {
+  border-color: var(--tz-primary);
+  box-shadow: 0 0 0 0.2rem rgba(109, 40, 217, 0.2);
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* 10. Cart Modal & Toast */
+.tz-modal-header {
+  background: linear-gradient(135deg, var(--tz-primary-dark) 0%, var(--tz-primary) 100%);
+  color: #FFFFFF;
+  border-bottom: 3px solid var(--tz-accent);
+}
+
+.tz-modal-header .modal-title {
+  color: #FFFFFF;
+}
+
+.tz-toast {
+  border-left: 4px solid var(--tz-accent);
+}
+
+.tz-toast-header {
+  background-color: var(--tz-primary-dark);
+  color: #FFFFFF;
+}
+
+/* 11. Footer links */
+footer a {
+  color: var(--tz-accent);
+  text-decoration: none;
+}
+
+footer a:hover,
+footer a:focus {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 767.98px) {
+  .contact-card {
+    padding: 1.25rem;
+  }
+}

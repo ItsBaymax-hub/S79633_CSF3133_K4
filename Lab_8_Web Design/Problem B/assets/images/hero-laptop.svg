@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-labelledby="tzTitle tzDesc">
+  <title id="tzTitle">TechZone Laptop Illustration</title>
+  <desc id="tzDesc">Minimalist modern illustration of a purple glowing laptop on a dark indigo frame with a golden accent circle.</desc>
+  <defs>
+    <linearGradient id="frameGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1445"/>
+      <stop offset="100%" stop-color="#140D33"/>
+    </linearGradient>
+    <linearGradient id="screenOuter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="screenInner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DDD6FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <linearGradient id="baseGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="22" fill="url(#frameGrad)"/>
+  <ellipse cx="320" cy="215" rx="190" ry="120" fill="#7C3AED" fill-opacity="0.18"/>
+  <circle cx="536" cy="86" r="32" fill="#FBBF24"/>
+  <circle cx="536" cy="86" r="44" fill="#FBBF24" fill-opacity="0.16"/>
+  <rect x="148" y="102" width="344" height="214" rx="14" fill="url(#screenOuter)"/>
+  <rect x="166" y="120" width="308" height="178" rx="8" fill="url(#screenInner)"/>
+  <rect x="188" y="142" width="90" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.8"/>
+  <rect x="188" y="164" width="150" height="8" rx="4" fill="#6D28D9" fill-opacity="0.25"/>
+  <rect x="188" y="180" width="118" height="8" rx="4" fill="#6D28D9" fill-opacity="0.2"/>
+  <rect x="188" y="210" width="76" height="64" rx="8" fill="#FFFFFF" fill-opacity="0.55"/>
+  <rect x="278" y="210" width="76" height="64" rx="8" fill="#FFFFFF" fill-opacity="0.4"/>
+  <rect x="368" y="210" width="76" height="64" rx="8" fill="#6D28D9" fill-opacity="0.28"/>
+  <rect x="108" y="320" width="424" height="18" rx="9" fill="url(#baseGrad)"/>
+  <rect x="274" y="320" width="92" height="5" rx="2.5" fill="#CBD5E1"/>
+</svg>

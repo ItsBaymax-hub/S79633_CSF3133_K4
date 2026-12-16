@@ -1,0 +1,462 @@
+/* Warna tema Pantai Permai & override Bootstrap */
+:root {
+  --brand: #0E7490;
+  --brand-dark: #0B3C49;
+  --brand-sand: #FDF6E7;
+  --brand-accent: #F2B544;
+  --brand-accent-hover: #E0A230;
+  --heading-font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --bs-primary: #0E7490;
+  --bs-primary-rgb: 14, 116, 144;
+  --bs-body-color: #22333B;
+  --bs-body-font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+  color: var(--bs-body-color);
+  overflow-x: hidden;
+}
+
+/* Butang kuning aksen */
+.btn-brand-accent {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: var(--brand-dark);
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-brand-accent:hover,
+.btn-brand-accent:focus-visible {
+  background-color: var(--brand-accent-hover);
+  border-color: var(--brand-accent-hover);
+  color: var(--brand-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(11, 60, 73, 0.18);
+}
+
+/* Bar navigasi sticky */
+.site-navbar {
+  background: linear-gradient(90deg, #0E7490 0%, #0B5568 100%);
+  box-shadow: 0 2px 12px rgba(11, 60, 73, 0.18);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.site-navbar .navbar-brand {
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.site-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+  padding-left: 0.85rem;
+  padding-right: 0.85rem;
+  position: relative;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus {
+  color: #FFFFFF;
+}
+
+/* Pautan aktif berwarna kuning + garis bawah */
+.site-navbar .nav-link.active {
+  color: var(--brand-accent);
+  font-weight: 600;
+}
+
+.site-navbar .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.15rem;
+  height: 2px;
+  background-color: var(--brand-accent);
+  border-radius: 2px;
+}
+
+/* Kemaskan susunan navbar di skrin kecil */
+@media (max-width: 991.98px) {
+  .site-navbar .nav-link.active::after {
+    display: none;
+  }
+  .site-navbar .navbar-collapse {
+    padding-top: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+  .site-navbar .offer-nav-btn {
+    margin-top: 0.5rem;
+    align-self: flex-start;
+  }
+}
+
+/* Hero Carousel */
+.hero-slide {
+  min-height: 76vh;
+  max-height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  padding: 5rem 1.5rem;
+}
+
+.hero-slide-1 {
+  background-image:
+    radial-gradient(circle at 80% 24%, rgba(242, 181, 68, 0.24) 0%, rgba(242, 181, 68, 0) 42%),
+    linear-gradient(180deg, #0E7490 0%, #0B5568 58%, #0B3C49 100%);
+}
+
+.hero-slide-2 {
+  background-image:
+    radial-gradient(circle at 22% 28%, rgba(242, 181, 68, 0.3) 0%, rgba(242, 181, 68, 0) 44%),
+    linear-gradient(160deg, #136B7E 0%, #0E5C6E 52%, #0B3C49 100%);
+}
+
+.hero-slide-3 {
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(253, 246, 231, 0.18) 0%, rgba(253, 246, 231, 0) 48%),
+    linear-gradient(170deg, #0D6E85 0%, #0B4B5A 55%, #072E38 100%);
+}
+
+.hero-content {
+  max-width: 920px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  color: #FFFFFF;
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.38);
+  margin-bottom: 0.9rem;
+}
+
+.hero-subtitle {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1.15rem;
+  font-weight: 500;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  margin-bottom: 1.85rem;
+}
+
+#heroCarousel .carousel-indicators [data-bs-target] {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.55);
+  border: 0;
+}
+
+#heroCarousel .carousel-indicators .active {
+  background-color: var(--brand-accent);
+}
+
+/* Kemaskan saiz & ruang tepi di telefon supaya anak panah tak bertindih dengan teks */
+@media (max-width: 767.98px) {
+  .hero-slide {
+    min-height: 62vh;
+    padding: 4rem 3.25rem;
+  }
+
+  #heroCarousel .carousel-control-prev,
+  #heroCarousel .carousel-control-next {
+    width: 2.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* Tajuk global & offset sticky navbar */
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+  font-family: var(--heading-font-family);
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+
+section[id],
+div[id="faq"] {
+  scroll-margin-top: 76px;
+}
+
+/* Garisan kuning di bawah tajuk seksyen */
+.heading-underline {
+  width: 56px;
+  height: 4px;
+  background-color: var(--brand-accent);
+  border-radius: 999px;
+  margin-top: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.heading-underline-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Highlight metrik bahagian About */
+.about-stat {
+  border-left: 3px solid var(--brand-accent);
+  padding-left: 0.85rem;
+}
+
+.about-stat-value {
+  font-family: var(--heading-font-family);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  line-height: 1.2;
+}
+
+.about-stat-label {
+  font-size: 0.85rem;
+  color: #4A606A;
+}
+/* Latar pasir lembut (digunakan untuk Rooms & FAQ) */
+.section-sand {
+  background-color: var(--brand-sand);
+}
+
+/* Kad bilik */
+.room-card {
+  border: 1px solid rgba(11, 60, 73, 0.08);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(11, 60, 73, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background-color: #FFFFFF;
+}
+
+.room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(11, 60, 73, 0.14);
+}
+
+/* Garis kuning atas khas untuk kad paling popular */
+.room-card-popular {
+  border-top: 4px solid var(--brand-accent);
+}
+
+/* Kawasan gambar kad guna CSS gradient + background-size: cover */
+.room-img {
+  height: 195px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.85rem 1rem;
+}
+
+.room-img-garden {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(135deg, #98CFD6 0%, #248DA6 55%, #0E6980 100%);
+}
+
+.room-img-seaview {
+  background-image:
+    radial-gradient(circle at 50% 10%, rgba(242, 181, 68, 0.92) 0%, rgba(242, 181, 68, 0.3) 34%, rgba(242, 181, 68, 0) 68%),
+    linear-gradient(160deg, #E8B85B 0%, #569DA1 48%, #0E6E85 100%);
+}
+
+.room-img-chalet {
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(135deg, #DCEEF1 0%, #5A9AA8 48%, #0B3C49 100%);
+}
+
+.room-badge-sleeps {
+  background-color: #6B7B85;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.76rem;
+}
+
+.room-badge-popular {
+  background-color: var(--brand-accent);
+  color: var(--brand-dark);
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+
+.room-price {
+  font-weight: 700;
+  color: var(--brand-dark);
+  font-size: 0.98rem;
+}
+
+.room-card .card-footer {
+  background-color: #FFFFFF;
+  border-top: 1px solid rgba(11, 60, 73, 0.08);
+  padding: 0.85rem 1.25rem;
+}
+/* Borang tempahan */
+.booking-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(11, 60, 73, 0.08);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  box-shadow: 0 8px 24px rgba(11, 60, 73, 0.06);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 0.2rem rgba(14, 116, 144, 0.2);
+}
+
+.form-check-input {
+  border-color: rgba(11, 60, 73, 0.38);
+}
+
+.form-check-input:checked {
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+
+.input-group-text {
+  background-color: var(--brand-sand);
+  color: var(--brand-dark);
+  font-weight: 500;
+  border-color: #DEE2E6;
+}
+
+@media (max-width: 767.98px) {
+  .booking-card {
+    padding: 1.25rem;
+  }
+}
+
+/* Butang biru laut (untuk Copy Code dalam modal) */
+.btn-brand-primary {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: #FFFFFF;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-brand-primary:hover,
+.btn-brand-primary:focus-visible {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* FAQ Accordion */
+.faq-accordion .accordion-item {
+  border: 1px solid rgba(11, 60, 73, 0.1);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  background-color: #FFFFFF;
+}
+
+.faq-accordion .accordion-button {
+  font-weight: 600;
+  color: var(--brand-dark);
+  background-color: #FFFFFF;
+  padding: 1rem 1.25rem;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+  color: var(--brand);
+  background-color: rgba(14, 116, 144, 0.06);
+  box-shadow: inset 0 -1px 0 rgba(11, 60, 73, 0.08);
+}
+
+.faq-accordion .accordion-button:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 0.2rem rgba(14, 116, 144, 0.2);
+}
+
+/* Modal & Toast */
+.offer-modal-header {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+  color: #FFFFFF;
+  border-bottom: 3px solid var(--brand-accent);
+}
+
+.offer-modal-header .modal-title {
+  color: #FFFFFF;
+}
+
+.promo-code-box {
+  background-color: var(--brand-sand);
+  border: 2px dashed var(--brand-accent);
+  border-radius: 0.5rem;
+  color: var(--brand-dark);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 1.15rem;
+}
+
+.toast-brand {
+  border-left: 4px solid var(--brand-accent);
+}
+
+.toast-brand-header {
+  background-color: var(--brand-dark);
+  color: #FFFFFF;
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--brand-dark);
+  color: rgba(255, 255, 255, 0.86);
+  padding-top: 3rem;
+  padding-bottom: 1.75rem;
+}
+
+.site-footer .footer-heading {
+  font-family: var(--bs-body-font-family);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+  margin-bottom: 0.9rem;
+}
+
+.site-footer a {
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  color: var(--brand-accent);
+  text-decoration: underline;
+}
+
+.footer-divider {
+  border-color: rgba(255, 255, 255, 0.15);
+  margin-top: 2rem;
+  margin-bottom: 1.25rem;
+}
